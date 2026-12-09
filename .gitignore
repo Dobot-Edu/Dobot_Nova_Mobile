@@ -7,3 +7,10 @@ outputs/*
 datasets/raw/*
 datasets/lerobot/*
 datasets/excluded/*
+
+config/*.local.json
+Dobot_Inference/dataset_meta/
+quest_vr/*.apk
+*.before-*
+*.update
+*.egg-info/

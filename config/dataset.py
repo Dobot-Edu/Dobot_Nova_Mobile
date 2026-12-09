@@ -32,3 +32,11 @@ BASE_ABORT_AGE_S = 0.50
 
 DATASET_TELEMETRY_HOST = "127.0.0.1"
 DATASET_TELEMETRY_PORT = 17890
+
+
+from config.collection_settings import read_settings as _read_collection_settings
+
+DEFAULT_DATASET_FPS = DATASET_FPS
+_collection = _read_collection_settings()
+TASK = _collection.get("TASK", TASK)
+DATASET_FPS = _collection.get("DATASET_FPS", DATASET_FPS)

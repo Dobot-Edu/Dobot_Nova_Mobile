@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=NovaLink
+Comment=Nova robot workstation
+Exec=/bin/bash /home/nvidia/dsw_ws/Novalink/operator_ui/start.sh
+Path=/home/nvidia/dsw_ws/Novalink
+Icon=novalink
+Terminal=false
+Categories=Utility;
+StartupNotify=false
+StartupWMClass=Novalink

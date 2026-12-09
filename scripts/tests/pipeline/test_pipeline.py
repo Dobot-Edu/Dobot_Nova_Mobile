@@ -110,10 +110,10 @@ class PipelineTest(unittest.TestCase):
             self.assertIn("q99", stats["action"])
             self.assertEqual(len(list(output.rglob("*.mp4"))), 2)
             from lerobot.datasets.lerobot_dataset import LeRobotDataset
-            dataset = LeRobotDataset("local/test_mobile", root=output, video_backend="pyav")
-            self.assertEqual(len(dataset), 40)
+            loaded_dataset = LeRobotDataset("local/test_mobile", root=output, video_backend="pyav")
+            self.assertEqual(len(loaded_dataset), 40)
             for index in (0, 20, 39):
-                row = dataset[index]
+                row = loaded_dataset[index]
                 for camera in ("top", "wrist"):
                     image = row[f"observation.images.{camera}"]
                     self.assertEqual(tuple(image.shape), (3, 48, 64))

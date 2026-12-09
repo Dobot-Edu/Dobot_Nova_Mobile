@@ -42,6 +42,10 @@ _nova_teleop_main() (
   }
 
   if camera_ready; then
+    if [[ -n "${NOVA_DESKTOP_SESSION:-}" ]]; then
+      echo "[一键启动] 已有 Top 相机服务。请先结束旧服务，再按本次工作台设置启动。" >&2
+      return 1
+    fi
     echo "[一键启动] 复用已经运行的 Top 相机服务"
   else
     echo "[一键启动] 正在启动 Top 相机……"

@@ -15,7 +15,7 @@ class DualCameraViewerTests(unittest.TestCase):
         self.assertEqual(error, "")
 
     def test_config_requires_loopback_viewer(self):
-        with patch("constants.DUAL_VIEWER_HOST", "0.0.0.0"):
+        with patch("config.devices.DUAL_VIEWER_HOST", "0.0.0.0"):
             with self.assertRaisesRegex(ValueError, "回环地址"):
                 load_dual_camera_config()
 
